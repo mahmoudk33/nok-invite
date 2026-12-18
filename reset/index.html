@@ -24,6 +24,7 @@
   history.replaceState(null, '', location.pathname); // don't leave the one-off sign-in in the address bar
   const ranOut = 'This link has run out or was already used. Open NOK and tap “Forgot your password?” for a new one.';
   if (access) $('form').hidden = false;
+  else if (back.get('type') === 'signup') { $('title').textContent = 'Email confirmed'; $('msg').textContent = 'Open NOK and sign in.'; } // this page is also where other email links land
   else $('msg').textContent = ranOut;
   $('form').onsubmit = async (e) => {
     e.preventDefault();
