@@ -13,6 +13,7 @@
 <input id="one" type="password" autocomplete="new-password" minlength="8" required placeholder="New password" aria-label="New password">
 <input id="two" type="password" autocomplete="new-password" minlength="8" required placeholder="Type it again" aria-label="Type it again">
 <p id="match" aria-live="polite"></p>
+<button type="button" id="show" style="background:none;color:#8b95a7;font:600 14px system-ui;padding:4px 0 14px">Show password</button>
 <button class="button">Save password</button>
 </form>
 <p id="msg" role="status"></p>
@@ -36,6 +37,11 @@
     $('msg').textContent = '';
   };
   $('one').oninput = $('two').oninput = check;
+  $('show').onclick = () => {
+    const hidden = $('one').type === 'password';
+    $('one').type = $('two').type = hidden ? 'text' : 'password';
+    $('show').textContent = hidden ? 'Hide password' : 'Show password';
+  };
   $('form').onsubmit = async (e) => {
     e.preventDefault();
     const msg = $('msg'), button = $('form').querySelector('button');
